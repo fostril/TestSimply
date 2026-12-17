@@ -52,6 +52,7 @@ export const roleMatrix: Record<Role, Action[]> = {
     "testcase:create",
     "testcase:update",
     "testset:manage",
+    "execution:manage",
     "execution:run",
     "bug:manage",
   ],

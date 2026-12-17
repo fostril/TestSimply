@@ -159,7 +159,7 @@ openssl rand -base64 32   # use for ENCRYPTION_KEY
 | ------ | -------------------------------- | ------------ |
 | `ADMIN`  | `ada.admin@testsimply.local`   | Full access to all projects, user management (`/settings/users`), project creation & deletion, settings, and system-wide audit logs. |
 | `LEAD`   | `liam.lead@testsimply.local`   | Create & update projects, manage project settings/integrations (when assigned as project lead), manage test plans, executions, environments, requirements, test sets, test cases (including delete), and bugs; view project-scoped audit logs. |
-| `TESTER` | `tara.tester@testsimply.local` | Create & update test cases, folders, and preconditions; manage test sets and bugs; run test executions and import JUnit/Cucumber results. Cannot create/delete projects, delete test cases, or manage test plans. |
+| `TESTER` | `tara.tester@testsimply.local` | Create & update test cases, folders, and preconditions; manage test sets and bugs; create, manage & run test executions and import JUnit/Cucumber results. Cannot create/delete projects, delete test cases, or manage test plans. |
 | `VIEWER` | `vera.viewer@testsimply.local` | Read-only access to assigned projects, test cases, plans, sets, executions, bugs, requirements, and reports. All mutation buttons are hidden in the UI and blocked (`403`) by the API. |
 
 **Note:** `npm run seed` refuses to run when `NODE_ENV=production` unless `--force` is explicitly passed. Change or remove demo accounts before exposing an instance to untrusted networks.

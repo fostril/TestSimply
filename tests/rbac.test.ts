@@ -220,11 +220,12 @@ describe("RBAC & access isolation", () => {
     expect(can(Role.LEAD, "project:delete")).toBe(false);
     expect(can(Role.LEAD, "user:manage")).toBe(false);
 
-    // TESTER can create/update test cases, manage test sets, run executions, and manage bugs,
-    // but cannot create/update/delete projects, delete test cases, or manage plans/executions
+    // TESTER can create/update test cases, manage test sets, create/manage/run executions, and manage bugs,
+    // but cannot create/update/delete projects, delete test cases, or manage test plans
     expect(can(Role.TESTER, "testcase:create")).toBe(true);
     expect(can(Role.TESTER, "testcase:update")).toBe(true);
     expect(can(Role.TESTER, "testset:manage")).toBe(true);
+    expect(can(Role.TESTER, "execution:manage")).toBe(true);
     expect(can(Role.TESTER, "execution:run")).toBe(true);
     expect(can(Role.TESTER, "bug:manage")).toBe(true);
     expect(can(Role.TESTER, "project:create")).toBe(false);
@@ -232,7 +233,6 @@ describe("RBAC & access isolation", () => {
     expect(can(Role.TESTER, "project:delete")).toBe(false);
     expect(can(Role.TESTER, "testcase:delete")).toBe(false);
     expect(can(Role.TESTER, "testplan:manage")).toBe(false);
-    expect(can(Role.TESTER, "execution:manage")).toBe(false);
 
     // VIEWER is read-only
     expect(can(Role.VIEWER, "project:view")).toBe(true);
